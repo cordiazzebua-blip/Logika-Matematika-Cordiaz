@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logika Matematika Interaktif</title>
+<meta name="claude:search" content="Website belajar Logika Matematika interaktif: pernyataan, negasi, konjungsi, disjungsi, implikasi, biimplikasi, tautologi dan argumen. Pengunjung mengubah nilai B/S lewat sakelar dan melihat hasil tiap operasi berubah langsung, lalu mengerjakan kuis singkat. Tampilan bernuansa biru tinta dengan warna hijau untuk Benar dan merah koral untuk Salah, rumus ditulis dengan notasi matematika.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" defer></script>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#13213c;--mute:#55607a;--line:#d9deea;--b:#14937f;--bsoft:#dff4ef;--s:#d9465a;--ssoft:#fbe3e6;--acc:#5b3fd6;--accsoft:#ebe6ff;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1628;--card:#16213a;--ink:#e8ecf7;--mute:#9aa6c2;--line:#2a3756;--b:#3cc9ae;--bsoft:#123d39;--s:#ff7183;--ssoft:#44202a;--acc:#9d87ff;--accsoft:#2a2452;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1628;--card:#16213a;--ink:#e8ecf7;--mute:#9aa6c2;--line:#2a3756;--b:#3cc9ae;--bsoft:#123d39;--s:#ff7183;--ssoft:#44202a;--acc:#9d87ff;--accsoft:#2a2452;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Source Serif 4",Georgia,serif}
+h1,h2,h3,.sans,button{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.02;margin:0 0 14px;letter-spacing:-.02em}
+h1 .t{color:var(--b)}h1 .f{color:var(--s)}
+.who{display:inline-flex;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:.95rem;margin-top:10px}
+.who b{font-family:"Bricolage Grotesque",sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav a{display:inline-block;padding:12px 12px;color:var(--mute);text-decoration:none;font:600 .9rem "Bricolage Grotesque",sans-serif}
+nav a:hover,nav a:focus-visible{color:var(--acc)}
+section{padding:44px 0 8px}
+h2{font-size:2rem;margin:0 0 10px;letter-spacing:-.01em}
+h3{font-size:1.2rem;margin:26px 0 6px}
+p{max-width:68ch}
+.def{border-left:4px solid var(--acc);background:var(--accsoft);padding:14px 18px;border-radius:0 12px 12px 0;margin:16px 0}
+.board{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin:20px 0}
+.sw{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.sw button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 18px;font-size:1rem;cursor:pointer;min-width:120px}
+.sw button[data-v="1"]{border-color:var(--b);background:var(--bsoft)}
+.sw button[data-v="0"]{border-color:var(--s);background:var(--ssoft)}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.res div{border-radius:12px;padding:10px 12px;font-family:"Bricolage Grotesque",sans-serif;display:flex;justify-content:space-between;align-items:center;transition:background .25s}
+.res .on{background:var(--bsoft)}.res .off{background:var(--ssoft)}
+.vB{color:var(--b);font-weight:800}.vS{color:var(--s);font-weight:800}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;font-family:"Bricolage Grotesque",sans-serif;min-width:420px}
+th,td{border:1px solid var(--line);padding:6px 14px;text-align:center}
+th{background:var(--card)}
+.eq{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px;margin:12px 0;overflow-x:auto;text-align:center}
+.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.rule>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.rule h3{margin:0 0 6px;font-size:1.05rem;color:var(--acc)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:.95rem;cursor:pointer}
+.q button.ok{background:var(--bsoft);border-color:var(--b)}.q button.no{background:var(--ssoft);border-color:var(--s)}
+.fb{font-size:.95rem;color:var(--mute);min-height:1.4em}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+footer{padding:40px 0;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line);margin-top:40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Logika<br>Matematika: <span class="t">Benar</span> atau <span class="f">Salah</span>?</h1>
+<p>Belajar menalar dengan tertib: dari pernyataan tunggal hingga argumen yang absah. Ubah nilai kebenaran di papan sakelar dan lihat setiap operasi berubah.</p>
+<div class="who"><span>Nama: <b>Miseri Aprilina Cordiaz Zebua</b></span><span>NIM: <b>232601049</b></span></div>
+</div></header>
+<nav><div class="wrap"><a href="#pengertian">Pengertian</a><a href="#pernyataan">Pernyataan</a><a href="#papan">Papan Sakelar</a><a href="#konjungsi">Konjungsi &amp; Disjungsi</a><a href="#implikasi">Implikasi</a><a href="#tautologi">Tautologi</a><a href="#argumen">Argumen</a><a href="#kuis">Kuis</a></div></nav>
+<main class="wrap">
+
+<section id="pengertian">
+<h2>Pengertian logika matematika</h2>
+<div class="def"><b>Logika</b> adalah cabang ilmu yang mempelajari prinsip-prinsip penalaran yang benar dan penarikan kesimpulan yang absah, baik yang bersifat <b>deduktif</b> maupun <b>induktif</b>.</div>
+<p><b>Logika matematika</b> merumuskan hukum-hukum yang dapat dipakai sebagai alat untuk menilai apakah hasil suatu pemikiran benar atau absah. Hukum-hukum itu digunakan dalam proses berpikir itu sendiri, sehingga dengan mempelajari logika kita dapat memperbaiki dan menertibkan cara berpikir.</p>
+<p>Penalaran ini sangat penting dalam matematika, karena banyak mata kuliah memakainya untuk menurunkan teorema maupun memecahkan soal. Materi yang dibahas: pernyataan, negasi, konjungsi dan disjungsi, implikasi dan biimplikasi, ingkarannya, tautologi, serta argumen.</p>
+</section>
+
+<section id="pernyataan">
+<h2>Pernyataan</h2>
+<div class="def">Kalimat yang mempunyai nilai kebenaran, yaitu <b>benar (B)</b> atau <b>salah (S)</b>, tetapi tidak kedua-duanya, disebut <b>pernyataan</b> (proposisi).</div>
+<p>“7 adalah bilangan prima” bernilai B, “12 kurang dari 8” bernilai S. Kalimat tanya, perintah, harapan, atau seruan seperti “Tutuplah pintu itu!” bukan pernyataan. Pernyataan dilambangkan huruf kecil \(a, b, p, q, \dots\), lalu digabung dengan kata perangkai:</p>
+<div class="tbl"><table><tr><th>Kata penghubung</th><th>Lambang</th><th>Nama</th></tr>
+<tr><td>tidak benar bahwa</td><td>\(\sim\)</td><td>Negasi</td></tr>
+<tr><td>dan</td><td>\(\wedge\)</td><td>Konjungsi</td></tr>
+<tr><td>atau</td><td>\(\vee\)</td><td>Disjungsi</td></tr>
+<tr><td>jika … maka …</td><td>\(\Rightarrow\)</td><td>Implikasi</td></tr>
+<tr><td>jika dan hanya jika</td><td>\(\Leftrightarrow\)</td><td>Biimplikasi</td></tr></table></div>
+</section>
+
+<section id="papan">
+<h2>Papan sakelar kebenaran</h2>
+<p>Ketuk sakelar untuk mengganti nilai \(a\) dan \(b\).</p>
+<div class="board">
+<div class="sw"><button id="sa" data-v="1">a = B</button><button id="sb" data-v="0">b = S</button></div>
+<div class="res" id="res"></div>
+</div>
+</section>
+
+<section id="konjungsi">
+<h2>Negasi, konjungsi, dan disjungsi</h2>
+<div class="def"><b>Negasi</b> membalik nilai: jika \(a\) bernilai B maka \(\sim a\) bernilai S, dan sebaliknya. <b>Konjungsi</b> \(a\wedge b\) bernilai B hanya jika keduanya B. <b>Disjungsi</b> \(a\vee b\) bernilai S hanya jika keduanya S.</div>
+<div class="tbl"><table id="tt"></table></div>
+<p>Disjungsi di atas disebut <b>inklusif</b>. Disjungsi <b>eksklusif</b> \(a\,\underline{\vee}\,b\) (“atau a atau b”) bernilai B hanya jika nilai keduanya berbeda.</p>
+<h3>Hukum De Morgan</h3>
+<div class="eq">\[\sim(a\wedge b)\equiv\,\sim a\vee\sim b\qquad\sim(a\vee b)\equiv\,\sim a\wedge\sim b\]</div>
+<p>Contoh: negasi “47 bilangan prima atau \(7-3=4\)” adalah “47 bukan bilangan prima dan \(7-3\neq4\)”.</p>
+</section>
+
+<section id="implikasi">
+<h2>Implikasi dan biimplikasi</h2>
+<div class="def">Implikasi \(a\Rightarrow b\) bernilai S <b>hanya</b> jika pendahulu \(a\) bernilai B dan pengikut \(b\) bernilai S. Biimplikasi \(a\Leftrightarrow b\) bernilai B jika nilai \(a\) dan \(b\) sama.</div>
+<p>Karena itu “Jika matahari terbit dari barat, maka Siti lulus ujian” bernilai B, sebab pendahulunya salah.</p>
+<div class="eq">\[\sim(a\Rightarrow b)\equiv a\wedge\sim b\qquad a\Leftrightarrow b\equiv(a\Rightarrow b)\wedge(b\Rightarrow a)\]
+\[\sim(a\Leftrightarrow b)\equiv(a\wedge\sim b)\vee(b\wedge\sim a)\]</div>
+<h3>Konvers, invers, kontraposisi</h3>
+<div class="rule">
+<div><h3>Konvers</h3>\(b\Rightarrow a\)<br><small>Tidak selalu senilai</small></div>
+<div><h3>Invers</h3>\(\sim a\Rightarrow\sim b\)<br><small>Tidak selalu senilai</small></div>
+<div><h3>Kontraposisi</h3>\(\sim b\Rightarrow\sim a\)<br><small>Selalu \(\equiv a\Rightarrow b\)</small></div>
+</div>
+</section>
+
+<section id="tautologi">
+<h2>Tautologi</h2>
+<div class="def"><b>Tautologi</b> adalah pernyataan majemuk yang selalu bernilai B untuk setiap nilai kebenaran pernyataan tunggalnya, misalnya \(a\vee\sim a\) dan \((a\wedge b)\Rightarrow(a\vee b)\).</div>
+<p>Empat tautologi implikatif menjadi dasar penarikan kesimpulan:</p>
+<div class="rule">
+<div><h3>Modus ponens</h3>\([(a\Rightarrow b)\wedge a]\Rightarrow b\)</div>
+<div><h3>Modus tollens</h3>\([(a\Rightarrow b)\wedge\sim b]\Rightarrow\sim a\)</div>
+<div><h3>Modus tollendo ponens</h3>\([(a\vee b)\wedge\sim a]\Rightarrow b\)</div>
+<div><h3>Silogisme</h3>\([(a\Rightarrow b)\wedge(b\Rightarrow c)]\Rightarrow(a\Rightarrow c)\)</div>
+</div>
+</section>
+
+<section id="argumen">
+<h2>Argumen</h2>
+<p>Argumen terdiri atas <b>premis</b> (selalu dianggap benar) dan <b>kesimpulan</b>. Argumen <b>absah</b> jika bentuk implikasinya tautologi.</p>
+<div class="eq">\[\begin{array}{l}a\Rightarrow b\\ \sim b\\ \hline \therefore\ \sim a\end{array}\qquad\text{Jika Andi lulus, Andi dapat hadiah. Andi tidak dapat hadiah. Jadi Andi tidak lulus.}\]</div>
+<p>Hati-hati: dari \(a\Rightarrow b\) dan \(b\) <b>tidak</b> boleh disimpulkan \(a\), karena \([(a\Rightarrow b)\wedge b]\Rightarrow a\) bukan tautologi.</p>
+</section>
+
+<section id="kuis">
+<h2>Kuis singkat</h2>
+<div id="quiz"></div>
+</section>
+</main>
+<footer><div class="wrap">Sumber materi: Sukirman, Modul 1 Logika Matematika (PDGK4108). Disusun oleh Miseri Aprilina Cordiaz Zebua, NIM 232601049.</div></footer>
+<script>
+const st={a:1,b:0},L=v=>v?'B':'S';
+const ops=[['\\sim a',(a,b)=>!a],['\\sim b',(a,b)=>!b],['a\\wedge b',(a,b)=>a&&b],['a\\vee b',(a,b)=>a||b],['a\\Rightarrow b',(a,b)=>!a||b],['a\\Leftrightarrow b',(a,b)=>a==b],['\\sim(a\\wedge b)',(a,b)=>!(a&&b)],['\\sim a\\vee\\sim b',(a,b)=>!a||!b]];
+const res=document.getElementById('res');
+res.innerHTML=ops.map((o,i)=>`<div id="r${i}"><span>\\(${o[0]}\\)</span><span class="v"></span></div>`).join('');
+function upd(){ops.forEach((o,i)=>{const v=o[1](!!st.a,!!st.b),d=document.getElementById('r'+i);d.className=v?'on':'off';const s=d.querySelector('.v');s.textContent=L(v);s.className='v '+(v?'vB':'vS')});
+['a','b'].forEach(k=>{const e=document.getElementById('s'+k);e.dataset.v=st[k];e.textContent=k+' = '+L(st[k])})}
+['a','b'].forEach(k=>document.getElementById('s'+k).onclick=()=>{st[k]^=1;upd()});upd();
+const tt=document.getElementById('tt'),rows=[[1,1],[1,0],[0,1],[0,0]],c=v=>`<td class="${v?'vB':'vS'}">${L(v)}</td>`;
+tt.innerHTML='<tr><th>\\(a\\)</th><th>\\(b\\)</th><th>\\(\\sim a\\)</th><th>\\(a\\wedge b\\)</th><th>\\(a\\vee b\\)</th><th>\\(a\\Rightarrow b\\)</th><th>\\(a\\Leftrightarrow b\\)</th></tr>'+rows.map(([a,b])=>'<tr>'+c(a)+c(b)+c(!a)+c(a&&b)+c(a||b)+c(!a||b)+c(a==b)+'</tr>').join('');
+const Q=[['Negasi dari “Jika Arman pandai, maka Arman cendekiawan” adalah…',['Jika Arman tidak pandai, maka Arman bukan cendekiawan','Arman pandai dan Arman bukan cendekiawan','Arman cendekiawan dan Arman tidak pandai'],1,'Ingat \\(\\sim(a\\Rightarrow b)\\equiv a\\wedge\\sim b\\).'],
+['Manakah yang merupakan tautologi?',['\\(a\\wedge\\sim a\\)','\\(b\\Leftrightarrow\\sim b\\)','\\(c\\vee\\sim c\\)'],2,'Salah satu dari \\(c\\) atau \\(\\sim c\\) pasti B, jadi disjungsinya selalu B.'],
+['Dari premis \\(\\sim a\\Rightarrow\\sim b\\) dan \\(b\\) disimpulkan \\(a\\). Ini memakai…',['Modus ponens','Modus tollens','Silogisme'],1,'Pengikutnya \\(\\sim b\\) diingkar menjadi \\(b\\), maka pendahulunya diingkar: modus tollens.']];
+const qz=document.getElementById('quiz');
+qz.innerHTML=Q.map((q,i)=>`<div class="q"><p><b>${i+1}.</b> ${q[0]}</p>${q[1].map((o,j)=>`<button data-q="${i}" data-j="${j}">${o}</button>`).join('')}<div class="fb" id="f${i}"></div></div>`).join('');
+qz.onclick=e=>{const t=e.target.closest('button');if(!t)return;const i=+t.dataset.q,j=+t.dataset.j,q=Q[i],f=document.getElementById('f'+i);
+t.parentNode.querySelectorAll('button').forEach(b=>b.className='');t.className=j==q[2]?'ok':'no';f.innerHTML=(j==q[2]?'Tepat. ':'Belum tepat. ')+q[3];if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([f])};
+</script>
+</body>
+</html>
